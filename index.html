@@ -1,130 +1,355 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
-  <title>Wedding Invitation - Ari & Dinda</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.3/howler.min.js"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <title>Wedding Invitation | Ari & Dinda</title>
 
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;600&family=Montserrat:wght@300;400;700&display=swap');
-
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
-    body, html { background: #000; height: 100%; width: 100%; overflow: hidden; }
-
-    /* --- Layout Mode HP --- */
-    #content-wrapper {
-      display: none; width: 100%; height: 100vh;
-      background: #000; justify-content: center; align-items: center;
-    }
-    
-    .mobile-frame {
-      position: relative;
-      width: 100%; 
-      max-width: 500px; 
-      height: 100%;
-      background: #fff; 
-      overflow: hidden; /* Memotong konten yang keluar dari batas ini */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    /* --- Trik Sembunyikan Tombol Navigasi Canva --- */
-    iframe {
+    html, body {
       width: 100%;
-      /* Tinggi dibuat 112% untuk memastikan tombol navigasi terdorong jauh ke bawah */
-      height: 100%; 
-      border: none;
-      display: block;
-      /* Sedikit penyesuaian posisi agar konten tetap presisi di tengah */
-      margin-top: 0; 
+      min-height: 100%;
+      background: #000;
+      font-family: Arial, sans-serif;
     }
 
-    /* --- Cover & Music Control --- */
+    body {
+      overflow: hidden;
+    }
+
+    /* HALAMAN PEMBUKA */
     #cover {
-      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background: url("cover.jpg") no-repeat center center;
-      background-size: cover; z-index: 999;
-      display: flex; justify-content: center; align-items: center;
-      transition: opacity 0.8s ease;
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 25px;
+      color: white;
+      background:
+        linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.55)),
+        url("cover.jpg") center center / cover no-repeat;
+      transition: opacity .8s ease, visibility .8s ease;
     }
-    .overlay {
-      width: 100%; height: 100%; background: rgba(0,0,0,0.45);
-      display: flex; flex-direction: column; justify-content: flex-end;
-      align-items: center; color: #fff; text-align: center; padding-bottom: 100px;
+
+    #cover.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
-    .btn-open {
-      padding: 16px 45px; font-size: 13px; border-radius: 50px; border: none;
-      background: #333412; color: #fff; cursor: pointer;
-      text-transform: uppercase; letter-spacing: 2px;
+
+    .cover-content {
+      width: 100%;
+      max-width: 500px;
     }
-    #music-control {
-      position: fixed; top: 20px; right: 20px; z-index: 1000;
-      width: 40px; height: 40px; background: rgba(51, 52, 18, 0.8);
-      color: white; border-radius: 50%; display: none;
-      justify-content: center; align-items: center; cursor: pointer;
+
+    .cover-small {
+      font-size: 13px;
+      letter-spacing: 3px;
+      margin-bottom: 18px;
     }
-    .rotate { animation: spin 4s linear infinite; }
-    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    .cover-title {
+      font-family: Georgia, serif;
+      font-size: clamp(38px, 9vw, 65px);
+      font-weight: normal;
+      margin-bottom: 15px;
+    }
+
+    .guest-label {
+      font-size: 13px;
+      margin-top: 35px;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    #guestName {
+      font-size: 19px;
+      font-weight: bold;
+      margin-bottom: 25px;
+    }
+
+    #openButton {
+      border: 1px solid white;
+      background: rgba(255,255,255,.15);
+      color: white;
+      padding: 13px 30px;
+      border-radius: 3px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      cursor: pointer;
+      backdrop-filter: blur(5px);
+    }
+
+    /* VIDEO PEMBUKA */
+    #introSection {
+      display: none;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      background: #000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #introVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+    }
+
+    /* RANGKAIAN VIDEO VERTIKAL */
+    #videoGallery {
+      display: none;
+      width: 100%;
+      background: #000;
+    }
+
+    .video-page {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #000;
+      overflow: hidden;
+    }
+
+    .video-page video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+    }
+
+    /* TOMBOL MUSIK */
+    #musicButton {
+      display: none;
+      position: fixed;
+      z-index: 20;
+      right: 20px;
+      bottom: 22px;
+      width: 48px;
+      height: 48px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255,255,255,.85);
+      color: #222;
+      font-size: 21px;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0,0,0,.25);
+    }
+
+    #musicButton.playing {
+      animation: rotateMusic 3s linear infinite;
+    }
+
+    @keyframes rotateMusic {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
   </style>
 </head>
+
 <body>
 
-  <div id="music-control" onclick="toggleMusic()">
-    <i id="music-icon" class="fas fa-music"></i>
-  </div>
+  <!-- HALAMAN PEMBUKA -->
+  <section id="cover">
+    <div class="cover-content">
+      <div class="cover-small">THE WEDDING OF</div>
 
-  <div id="cover">
-    <div class="overlay">
-      <div class="guest-box" style="margin-bottom:30px">
-        <div style="font-size:13px; letter-spacing:3px; text-transform:uppercase;">to</div>
-        <h2 id="guestName" style="font-family:'Cormorant Garamond', serif; font-size:30px; font-style:italic;">Valued Guest</h2>
-      </div>
-      <button class="btn-open" onclick="startInvitation()">Open Invitation</button>
-    </div>
-  </div>
+      <h1 class="cover-title">Ari & Dinda</h1>
 
-  <div id="content-wrapper">
-    <div class="mobile-frame">
-      <iframe id="canvaFrame" src="" allow="autoplay"></iframe>
+      <div class="guest-label">Kepada Yth.</div>
+      <div id="guestName">Tamu Undangan</div>
+
+      <button id="openButton" onclick="openInvitation()">
+        OPEN INVITATION
+      </button>
     </div>
-  </div>
+  </section>
+
+  <!-- VIDEO 1 DAN VIDEO 2 -->
+  <section id="introSection">
+    <video
+      id="introVideo"
+      playsinline
+      webkit-playsinline
+      preload="auto"
+      muted
+    ></video>
+  </section>
+
+  <!-- VIDEO 3 DAN SETERUSNYA -->
+  <main id="videoGallery">
+
+    <section class="video-page">
+      <video src="videos/video3.mp4"
+        playsinline muted loop preload="metadata"></video>
+    </section>
+
+    <section class="video-page">
+      <video src="videos/video4.mp4"
+        playsinline muted loop preload="metadata"></video>
+    </section>
+
+    <section class="video-page">
+      <video src="videos/video5.mp4"
+        playsinline muted loop preload="metadata"></video>
+    </section>
+
+    <section class="video-page">
+      <video src="videos/video6.mp4"
+        playsinline muted loop preload="metadata"></video>
+    </section>
+
+  </main>
+
+  <!-- MUSIK LATAR -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="musik.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- TOMBOL MUSIK -->
+  <button id="musicButton" aria-label="Play atau pause musik"
+    onclick="toggleMusic()">♫</button>
 
   <script>
+    const cover = document.getElementById("cover");
+    const introSection = document.getElementById("introSection");
+    const introVideo = document.getElementById("introVideo");
+    const videoGallery = document.getElementById("videoGallery");
+    const bgMusic = document.getElementById("bgMusic");
+    const musicButton = document.getElementById("musicButton");
+
+    // MENAMPILKAN NAMA TAMU DARI LINK
     const params = new URLSearchParams(window.location.search);
     const guest = params.get("to");
-    if (guest) { document.getElementById("guestName").innerText = decodeURIComponent(guest.replace(/\+/g, " ")); }
 
-    var isPlaying = false;
-    var sound = new Howl({
-      src: ['music.mp3'], 
-      loop: true,
-      volume: 0.7,
-      html5: true
+    if (guest) {
+      document.getElementById("guestName").textContent = guest;
+    }
+
+    // DAFTAR VIDEO PEMBUKA
+    const introVideos = [
+      "videos/video1.mp4",
+      "videos/video2.mp4"
+    ];
+
+    let currentIntro = 0;
+    let invitationStarted = false;
+
+    // MEMBUKA UNDANGAN
+    async function openInvitation() {
+      if (invitationStarted) return;
+      invitationStarted = true;
+
+      cover.classList.add("hide");
+
+      // Musik dimulai setelah interaksi tombol
+      bgMusic.volume = 0.7;
+      bgMusic.play().then(() => {
+        musicButton.classList.add("playing");
+      }).catch(error => {
+        console.log("Musik belum dapat diputar:", error);
+      });
+
+      musicButton.style.display = "block";
+
+      introSection.style.display = "flex";
+      document.body.style.overflow = "hidden";
+
+      currentIntro = 0;
+      playIntroVideo();
+    }
+
+    // MEMUTAR VIDEO 1 DAN 2 SECARA BERURUTAN
+    function playIntroVideo() {
+      introVideo.src = introVideos[currentIntro];
+      introVideo.load();
+
+      introVideo.play().catch(error => {
+        console.log("Video tidak dapat diputar:", error);
+      });
+    }
+
+    // SAAT VIDEO PEMBUKA SELESAI
+    introVideo.addEventListener("ended", function() {
+      currentIntro++;
+
+      if (currentIntro < introVideos.length) {
+        playIntroVideo();
+      } else {
+        showVideoGallery();
+      }
     });
 
-    function toggleMusic() {
-      if (isPlaying) { sound.pause(); document.getElementById('music-control').classList.remove('rotate'); isPlaying = false; }
-      else { sound.play(); document.getElementById('music-control').classList.add('rotate'); isPlaying = true; }
+    // MASUK KE RANGKAIAN VIDEO VERTIKAL
+    function showVideoGallery() {
+      introSection.style.display = "none";
+      videoGallery.style.display = "block";
+
+      document.body.style.overflowY = "auto";
+      document.body.style.overflowX = "hidden";
+
+      window.scrollTo(0, 0);
+
+      setupVideoObserver();
     }
 
-    function startInvitation() {
-      sound.play();
-      isPlaying = true;
-      document.getElementById('music-control').style.display = 'flex';
-      document.getElementById('music-control').classList.add('rotate');
+    // VIDEO YANG TERLIHAT AKAN DIPUTAR OTOMATIS
+    function setupVideoObserver() {
+      const videos = document.querySelectorAll(
+        "#videoGallery video"
+      );
 
-      // Tetap gunakan link view?embed untuk mempertahankan animasi
-      const canvaURL ="https://www.canva.com/design/DAHcab9DsP8/rU3Ir4jsJnxVdmwQ8lqUIg/view?embed";
-      document.getElementById('canvaFrame').src = canvaURL;
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const video = entry.target;
 
-      const cover = document.getElementById('cover');
-      cover.style.opacity = '0';
-      setTimeout(function() {
-        cover.style.display = 'none';
-        document.getElementById('content-wrapper').style.display = 'flex';
-      }, 800);
+          if (entry.isIntersecting) {
+            video.play().catch(error => {
+              console.log("Video perlu diputar ulang:", error);
+            });
+          } else {
+            video.pause();
+          }
+        });
+      }, {
+        threshold: 0.6
+      });
+
+      videos.forEach(video => {
+        observer.observe(video);
+      });
+    }
+
+    // TOMBOL PLAY / PAUSE MUSIK
+    function toggleMusic() {
+      if (bgMusic.paused) {
+        bgMusic.play().then(() => {
+          musicButton.classList.add("playing");
+        }).catch(error => {
+          console.log("Musik tidak dapat diputar:", error);
+        });
+      } else {
+        bgMusic.pause();
+        musicButton.classList.remove("playing");
+      }
     }
   </script>
+
 </body>
 </html>
