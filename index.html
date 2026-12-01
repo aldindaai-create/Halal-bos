@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -13,134 +14,103 @@
       box-sizing: border-box;
     }
 
-    html, body {
+    html {
       width: 100%;
-      min-height: 100%;
       background: #000;
-      font-family: Arial, sans-serif;
+      scroll-behavior: smooth;
     }
 
     body {
-      overflow: hidden;
-    }
-
-    /* COVER PEMBUKA */
-    #cover {
-      position: fixed;
-      inset: 0;
-      z-index: 10;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 25px;
-      color: white;
-      background:
-        linear-gradient(
-          rgba(0,0,0,.35),
-          rgba(0,0,0,.55)
-        ),
-        url("cover.jpg") center center / cover no-repeat;
-      transition: opacity .8s ease, visibility .8s ease;
-    }
-
-    #cover.hide {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .cover-content {
       width: 100%;
-      max-width: 500px;
-    }
-
-    .cover-small {
-      font-size: 13px;
-      letter-spacing: 3px;
-      margin-bottom: 18px;
-    }
-
-    .cover-title {
-      font-family: Georgia, serif;
-      font-size: clamp(38px, 9vw, 65px);
-      font-weight: normal;
-      margin-bottom: 15px;
-    }
-
-    .guest-label {
-      font-size: 13px;
-      margin-top: 35px;
-      margin-bottom: 10px;
-      letter-spacing: 1px;
-    }
-
-    #guestName {
-      font-size: 19px;
-      font-weight: bold;
-      margin-bottom: 25px;
-    }
-
-    #openButton {
-      border: 1px solid white;
-      background: rgba(255,255,255,.15);
+      margin: 0;
+      background: #000;
       color: white;
-      padding: 13px 30px;
-      border-radius: 3px;
-      font-size: 12px;
-      letter-spacing: 2px;
-      cursor: pointer;
-      backdrop-filter: blur(5px);
+      font-family: Arial, sans-serif;
+      overflow-x: hidden;
     }
 
     /* VIDEO 1 DAN VIDEO 2 */
     #introSection {
-      display: none;
       width: 100%;
       height: 100vh;
       height: 100dvh;
-      justify-content: center;
-      align-items: center;
-      background: #000;
-    }
-
-    #introVideo {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: #000;
-    }
-
-    /* VIDEO LANJUTAN */
-    #videoGallery {
-      display: none;
-      width: 100%;
-      background: #000;
-    }
-
-    .video-page {
-      width: 100%;
-      height: 100vh;
-      height: 100dvh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      position: relative;
       background: #000;
       overflow: hidden;
     }
 
-    .video-page video {
+    #introVideo {
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: contain;
       background: #000;
     }
 
-    /* TOMBOL MUSIK */
-    #musicButton {
+    /* TOMBOL LANJUT */
+    #nextButton {
       display: none;
+      position: absolute;
+      z-index: 10;
+      left: 50%;
+      bottom: 35px;
+      transform: translateX(-50%);
+      padding: 14px 35px;
+      background: rgba(255,255,255,.9);
+      color: #222;
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 30px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      cursor: pointer;
+    }
+
+    #nextButton.show {
+      display: block;
+    }
+
+    #nextButton:disabled {
+      opacity: .5;
+    }
+
+    /* VIDEO 3 DAN SETERUSNYA */
+    #videoGallery {
+      display: none;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      background: #000;
+    }
+
+    .video-page {
+      display: block;
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .video-page video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    /* MUSIK */
+    #musicButton {
+      display: block;
       position: fixed;
-      z-index: 20;
+      z-index: 100;
       right: 20px;
       bottom: 22px;
       width: 48px;
@@ -167,24 +137,9 @@
 
 <body>
 
-  <!-- COVER -->
-  <section id="cover">
-    <div class="cover-content">
-      <div class="cover-small">THE WEDDING OF</div>
-
-      <h1 class="cover-title">Ari & Dinda</h1>
-
-      <div class="guest-label">Kepada Yth.</div>
-      <div id="guestName">Tamu Undangan</div>
-
-      <button id="openButton" onclick="openInvitation()">
-        OPEN INVITATION
-      </button>
-    </div>
-  </section>
-
-  <!-- VIDEO PEMBUKA -->
+  <!-- VIDEO 1 DAN VIDEO 2 -->
   <section id="introSection">
+
     <video
       id="introVideo"
       playsinline
@@ -192,6 +147,11 @@
       preload="auto"
       muted
     ></video>
+
+    <button id="nextButton" onclick="nextIntro()">
+      LANJUT
+    </button>
+
   </section>
 
   <!-- VIDEO 3 DAN SETERUSNYA -->
@@ -219,7 +179,7 @@
 
   </main>
 
-  <!-- MUSIK LATAR -->
+  <!-- MUSIK -->
   <audio id="bgMusic" loop preload="auto">
     <source src="musik.mp3" type="audio/mpeg">
   </audio>
@@ -233,62 +193,34 @@
   </button>
 
   <script>
-    const cover = document.getElementById("cover");
     const introSection = document.getElementById("introSection");
     const introVideo = document.getElementById("introVideo");
     const videoGallery = document.getElementById("videoGallery");
+    const nextButton = document.getElementById("nextButton");
     const bgMusic = document.getElementById("bgMusic");
     const musicButton = document.getElementById("musicButton");
-    const openButton = document.getElementById("openButton");
 
-    // NAMA TAMU DARI LINK UNDANGAN
-    const params = new URLSearchParams(window.location.search);
-    const guest = params.get("to");
-
-    if (guest) {
-      document.getElementById("guestName").textContent = guest;
-    }
-
-    // VIDEO PEMBUKA: LANGSUNG DARI ROOT REPOSITORY
+    // VIDEO 1 DAN VIDEO 2
     const introVideos = [
       "video1.mp4",
       "video2.mp4"
     ];
 
     let currentIntro = 0;
-    let invitationStarted = false;
+    let waitingForClick = false;
 
-    // BUKA UNDANGAN
-    async function openInvitation() {
-      if (invitationStarted) return;
-
-      invitationStarted = true;
-      openButton.disabled = true;
-
-      // Mulai musik setelah tombol ditekan
-      bgMusic.volume = 0.7;
-
-      bgMusic.play().then(() => {
-        musicButton.classList.add("playing");
-      }).catch(error => {
-        console.log("Musik gagal diputar:", error);
-      });
-
-      musicButton.style.display = "block";
-
-      // Hilangkan cover
-      cover.classList.add("hide");
-
-      // Tampilkan video pertama
-      introSection.style.display = "flex";
-      document.body.style.overflow = "hidden";
-
-      currentIntro = 0;
+    // MULAI VIDEO 1 LANGSUNG
+    window.addEventListener("load", function() {
+      document.body.style.overflowY = "hidden";
       playIntroVideo();
-    }
+    });
 
     // PUTAR VIDEO PEMBUKA
     function playIntroVideo() {
+      waitingForClick = false;
+      nextButton.classList.remove("show");
+
+      introVideo.pause();
       introVideo.src = introVideos[currentIntro];
       introVideo.load();
 
@@ -297,21 +229,45 @@
       });
     }
 
-    // KETIKA VIDEO SELESAI
+    // VIDEO SELESAI, TUNGGU KLIK
     introVideo.addEventListener("ended", function() {
+      waitingForClick = true;
+      nextButton.classList.add("show");
+    });
+
+    // KLIK LANJUT
+    async function nextIntro() {
+      if (!waitingForClick) return;
+
+      waitingForClick = false;
+      nextButton.classList.remove("show");
+
+      // Coba mulai musik pada interaksi pengguna
+      if (bgMusic.paused) {
+        bgMusic.volume = 0.7;
+
+        try {
+          await bgMusic.play();
+          musicButton.classList.add("playing");
+        } catch (error) {
+          console.log("Musik belum dapat diputar:", error);
+        }
+      }
+
       currentIntro++;
 
       if (currentIntro < introVideos.length) {
-        // Video 1 selesai, lanjut Video 2
+        // LANJUT KE VIDEO 2
         playIntroVideo();
       } else {
-        // Video 2 selesai, tampilkan video vertikal
+        // SELESAI VIDEO 2, TAMPILKAN GALERI
         showVideoGallery();
       }
-    });
+    }
 
-    // TAMPILKAN VIDEO 3 DAN SETERUSNYA
+    // TAMPILKAN GALERI VIDEO
     function showVideoGallery() {
+      introVideo.pause();
       introSection.style.display = "none";
       videoGallery.style.display = "block";
 
@@ -323,7 +279,7 @@
       setupVideoObserver();
     }
 
-    // PUTAR VIDEO SESUAI POSISI SCROLL
+    // VIDEO BERJALAN SAAT TERLIHAT
     function setupVideoObserver() {
       const videos = document.querySelectorAll(
         "#videoGallery video"
@@ -336,7 +292,7 @@
 
             if (entry.isIntersecting) {
               video.play().catch(error => {
-                console.log("Video perlu diputar ulang:", error);
+                console.log("Video gagal diputar:", error);
               });
             } else {
               video.pause();
@@ -354,13 +310,16 @@
     }
 
     // TOMBOL MUSIK
-    function toggleMusic() {
+    async function toggleMusic() {
       if (bgMusic.paused) {
-        bgMusic.play().then(() => {
+        bgMusic.volume = 0.7;
+
+        try {
+          await bgMusic.play();
           musicButton.classList.add("playing");
-        }).catch(error => {
+        } catch (error) {
           console.log("Musik gagal diputar:", error);
-        });
+        }
       } else {
         bgMusic.pause();
         musicButton.classList.remove("playing");
